@@ -1,59 +1,106 @@
-# 🛠️ Hardware & Robotics Engineering Vault
+# My Projects: Robotics, Embedded Systems and Hardware
 
-A collection of my journey through embedded systems, robotics, and custom hardware solutions. These projects range from competitive robotics to solving real-world supply chain challenges.
+Robots, automation and hardware I have built since 2021, all completed and working. Each one was programmed, tested on the real hardware and debugged until it ran reliably.
 
-## 🌟 Featured Projects
-
-### **Custom ARGB PC Controller**
-*A solution-driven project born out of necessity when local components were unavailable.*
-* **The Problem:** No available ARGB controllers in the local market.
-* **The Build:** Developed a custom hardware controller using **Arduino** and the **ALA (Arduino Lighting Animation)** library.
-* **Control:** Integrated a Serial-to-Terminal interface allowing for real-time lighting customization via COM port communication.
-* **Keywords:** `Arduino`, `C++`, `Serial Communication`, `Custom Hardware`
-
-### **Autonomous Sumo Bot**
-*A high-speed combat robot designed for opponent tracking.*
-* **Logic:** Features an ultrasonic sensor mounted on a high-speed servo, creating a "radar" sweep to lock onto opponents.
-* **Challenge:** Implemented reactive combat algorithms. While edge-detection was limited by sensor availability, the tracking and engagement logic were fully optimized.
-* **Keywords:** `Robotics`, `Autonomous Logic`, `Sensor Fusion`, `Arduino`
-
----
-
-## 🤖 Robotics & Competition Entries
-
-| Project | Description | Tech Stack |
+| Project | Year | Tech |
 | :--- | :--- | :--- |
-| **Bluetooth Ship** | Competition-grade aquatic vessel. Achieved high-tier performance benchmarks prior to hardware failure. | `Bluetooth`, `Power Electronics` |
-| **Maze Solver** | Autonomous navigation using a 3-sensor ultrasonic array for real-time pathfinding. | `Ultrasonic Sensors`, `PID` |
-| **Line Follower** | Precision-guided robot utilizing a 5-channel IR sensor array for high-speed tracking. | `IR Sensors`, `Automation` |
+| [Line Follower](#line-follower) | 2024 | Arduino, C++, 5-channel IR array |
+| [Maze Solver](#maze-solver) | | Arduino, C++, ultrasonic sensors, PID |
+| [Autonomous Sumo Bot](#autonomous-sumo-bot) | 2022 | Arduino, C++, ultrasonic sensor, servo |
+| [Smart Irrigation System](#smart-irrigation-system) | 2023 | Arduino Mega, soil-moisture sensor, pump, LCD |
+| [Boats and Catamaran](#boats-and-catamaran) | 2021–2025 | Arduino, Bluetooth, FlySky RC, 3D printing |
+| [RC Cars](#rc-cars) | 2021–2023 | Arduino Uno, HC-05, RoboRemo, FlySky, L298N |
+| [Custom ARGB PC Controller](#custom-argb-pc-controller) | 2025 | Arduino, C++, ALA library, Serial/COM |
+| [Raspberry Pi Projects](#raspberry-pi-projects) | | Raspberry Pi 4, Pico W, Linux, HTTP |
+| [Aerodynamic Glider](#aerodynamic-glider) | 2023 | No electronics |
 
 ---
 
-## 🏡 IoT & Automation
+## Line Follower
 
-### **Smart Irrigation System**
-* **Function:** Automated soil-moisture monitoring and maintenance.
-* **Hardware:** Soil hygrometers coupled with a hydraulic pump system.
-* **Outcome:** Successfully maintained a 100% uptime rate during its deployment phase, proving system reliability.
+A competition robot that follows a line at speed using a 5-channel IR sensor array. With it I finished in the **top 10** in the line-follower category at Turkmenistan's national Youth Robot Technology Competition (Ministry of Education, Ashgabat, December 2024). Good sensors were almost impossible to find locally, so most of the work went into getting reliable readings from the hardware I had.
 
-### **Pico Web Server**
-* **Function:** Local network IoT hub for home automation.
-* **Hardware:** **Raspberry Pi Pico W**.
-* **Interface:** Hosted a lightweight web server to toggle room lighting via any browser-enabled device on the local network.
+<p><img src="pictures/line-follower-2024.jpg" width="320" alt="Line follower robot, competition number 35"></p>
+
+**Tech:** Arduino • C++ • 5-channel IR sensor array • motor driver
+
+## Maze Solver
+
+Navigates a maze on its own using three ultrasonic sensors and PID control to keep its distance from the walls and choose its path in real time.
+
+**Tech:** Arduino • C++ • 3 ultrasonic sensors • PID control
+
+## Autonomous Sumo Bot
+
+A combat robot that hunts its opponent. An ultrasonic sensor on a fast servo sweeps the arena like a radar, and reactive logic locks on, tracks and pushes. Edge detection was limited by the sensors available, so the work focused on tracking and attack logic.
+
+<p>
+<img src="pictures/sumo-bot-2022-1.jpg" width="260" alt="Early sumo bot build">
+<img src="pictures/sumo-bot-2022-2.jpg" width="200" alt="Sumo bot number 15">
+<img src="pictures/sumo-bot-2022-3.jpg" width="260" alt="Sumo bot with servo-mounted ultrasonic sensor">
+</p>
+
+**Tech:** Arduino Uno/Nano • C++ • ultrasonic sensor • servo
+
+## Smart Irrigation System
+
+Monitors soil moisture and runs a pump when the plant needs water, with an LCD readout and battery power. It ran at **100% uptime** during deployment.
+
+<p>
+<img src="pictures/smart-irrigation-2023-1.jpg" width="220" alt="Smart irrigation system with pump and plant">
+<img src="pictures/smart-irrigation-2023-2.jpg" width="220" alt="Pump and Arduino Mega">
+<img src="pictures/smart-irrigation-2023-3.jpg" width="300" alt="System running next to the plant">
+</p>
+
+**Tech:** Arduino Mega • C++ • soil-moisture sensor • pump • LCD
+
+## Boats and Catamaran
+
+- **Bluetooth-controlled competition catamaran:** built for a competition and performed well in testing before a hardware failure.
+- **FlySky RC boat (2025):** built with a team member. I wrote all the steering and motor-control code and designed and 3D-printed the propeller and most custom parts, including the submerged motor housing.
+
+<p>
+<img src="pictures/boat-2021.jpg" width="200" alt="Early boat build">
+<img src="pictures/boat-2022-1.jpg" width="200" alt="Boat with servo rudder and batteries">
+<img src="pictures/boat-2023-1.jpg" width="280" alt="Hull with DC motor and drive shaft">
+</p>
+
+**Tech:** Arduino Uno • Bluetooth • FlySky RC • servo • DC motor • 3D printing
+
+## RC Cars
+
+Two mechanically identical four-wheel-drive cars with different control systems: HC-05 Bluetooth with a RoboRemo Android interface, and a FlySky radio receiver. Both run on Arduino Uno with L298N motor drivers and separate battery supplies. My first project in wireless control and motor drivers.
+
+<p><img src="pictures/rc-car-2021.jpg" width="220" alt="Four-wheel-drive car chassis"></p>
+
+**Tech:** Arduino Uno • C++ • HC-05 • RoboRemo • FlySky • L298N
+
+## Custom ARGB PC Controller
+
+ARGB controllers were not available in local shops, so I built one. An Arduino with the ALA (Arduino Lighting Animation) library drives the PC's addressable fan lighting, with real-time brightness and colour control from a terminal over the COM port.
+
+**Tech:** Arduino • C++ • ALA library • Serial/COM
+
+## Raspberry Pi Projects
+
+- **[Pi-Server](https://github.com/abdy-007/pi-flutter-django-server):** a containerized Flutter Web frontend and Django REST API, built on a desktop and deployed to a Raspberry Pi (ARM64) with Docker, Nginx and Gunicorn.
+- **Pico W web server:** a small web server on a Raspberry Pi Pico W that switches room lighting from any browser on the local network.
+- **Committee website:** a web-based task management system for a campus committee, self-hosted on a Raspberry Pi 4 running Linux.
+
+**Tech:** Raspberry Pi Pico W • Raspberry Pi 4 • Linux • Docker • Django • Flutter • HTTP
+
+## Aerodynamic Glider
+
+A glider with no electronics, built to test lift-to-drag ratio and structural stability.
+
+<p><img src="pictures/glider-2023.jpg" width="320" alt="Glider on sand"></p>
+
+## Repair Lab
+
+Micro-soldering and mechanical repair, including restoring damaged RC flight hardware.
 
 ---
 
-## 🎓 Foundational Lab Works
+**Toolkit:** Arduino (Uno, Nano, Mega) • Raspberry Pi 4 and Pico W • C++ • Python • UART/Serial • Bluetooth • HTTP • ultrasonic, IR and soil-moisture sensors • 3D printing • laser cutting
 
-* **Aerodynamic Glider:** A study in pure physics and fluid mechanics. Developed a non-electronic glider to test lift-to-drag ratios and structural stability.
-* **Bluetooth Car:** An introductory project exploring wireless communication and motor drivers using the **RoboRemo** interface.
-* **Repair Lab:** Experience in micro-soldering and mechanical repair, including restoring damaged RC flight hardware.
-
----
-
-## 🛠️ Technical Toolkit
-
-* **Microcontrollers:** Arduino (Uno, Nano), Raspberry Pi Pico W.
-* **Protocols:** UART/Serial, Bluetooth, HTTP.
-* **Sensors:** Ultrasonic, IR Reflectance, Soil Moisture.
-* **Soft Skills:** Rapid Prototyping, Resourceful Problem Solving, Technical Documentation.
+More about me: [github.com/abdy-007](https://github.com/abdy-007)
