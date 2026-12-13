@@ -2,6 +2,8 @@
 
 Robots, automation and hardware I have built since 2021, all completed and working. Each one was programmed, tested on the real hardware and debugged until it ran reliably.
 
+> **About the code:** the original source code for these projects was lost. Everything in [`code/`](code) is a **restored version written in 2026** and has **not yet been tested on hardware**. The robots themselves were built, tested and run back then, as the photos show.
+
 | Project | Year | Tech |
 | :--- | :--- | :--- |
 | [Line Follower](#line-follower) | 2024 | Arduino, C++, 5-channel IR array |
@@ -24,13 +26,15 @@ A competition robot that follows a line at speed using a 5-channel IR sensor arr
 
 **Tech:** Arduino • C++ • 5-channel IR sensor array • motor driver
 
-**Code:** [code/line_follower](code/line_follower/line_follower.ino), PD control with sensor calibration. Restored from memory in 2026 because the original code was lost; not yet tested on hardware.
+**Code (restored version, untested):** [code/line_follower](code/line_follower/line_follower.ino), PD control with sensor calibration.
 
 ## Maze Solver
 
 Navigates a maze on its own using three ultrasonic sensors and PID control to keep its distance from the walls and choose its path in real time.
 
 **Tech:** Arduino • C++ • 3 ultrasonic sensors • PID control
+
+**Code (restored version, untested):** [code/maze_solver](code/maze_solver/maze_solver.ino), PID wall centring with the left-hand rule at junctions.
 
 ## Autonomous Sumo Bot
 
@@ -44,7 +48,7 @@ A combat robot that hunts its opponent. An ultrasonic sensor on a fast servo swe
 
 **Tech:** Arduino Uno/Nano • C++ • ultrasonic sensor • servo
 
-**Code:** [code/sumo_bot](code/sumo_bot/sumo_bot.ino), a non-blocking state machine (search, track, attack, edge escape). The 2022 original was built in mBlock and was too heavy to run from it, so it had to be uploaded from the Arduino IDE; this is a rewrite in plain C++ from 2026, not yet tested on hardware.
+**Code (restored version, untested):** [code/sumo_bot](code/sumo_bot/sumo_bot.ino), a non-blocking state machine (search, track, attack, edge escape). The 2022 original was built in mBlock and was too heavy to run from it, so it had to be uploaded from the Arduino IDE; this is a rewrite in plain C++.
 
 ## Smart Irrigation System
 
@@ -57,6 +61,8 @@ Monitors soil moisture and runs a pump when the plant needs water, with an LCD r
 </p>
 
 **Tech:** Arduino Mega • C++ • soil-moisture sensor • pump • LCD
+
+**Code (restored version, untested):** [code/smart_irrigation](code/smart_irrigation/smart_irrigation.ino), watering in short pulses with a soak time so the plant is never flooded.
 
 ## Boats and Catamaran
 
@@ -71,6 +77,8 @@ Monitors soil moisture and runs a pump when the plant needs water, with an LCD r
 
 **Tech:** Arduino Uno • Bluetooth • FlySky RC • servo • DC motor • 3D printing
 
+**Code (restored versions, untested):** [code/rc_boat_flysky](code/rc_boat_flysky/rc_boat_flysky.ino) (rudder servo and motor with signal-loss failsafe) and [code/bluetooth_catamaran](code/bluetooth_catamaran/bluetooth_catamaran.ino) (differential thrust, stops when the phone disconnects).
+
 ## RC Cars
 
 Two mechanically identical four-wheel-drive cars with different control systems: HC-05 Bluetooth with a RoboRemo Android interface, and a FlySky radio receiver. Both run on Arduino Uno with L298N motor drivers and separate battery supplies. My first project in wireless control and motor drivers.
@@ -79,11 +87,15 @@ Two mechanically identical four-wheel-drive cars with different control systems:
 
 **Tech:** Arduino Uno • C++ • HC-05 • RoboRemo • FlySky • L298N
 
+**Code (restored versions, untested):** [code/rc_car_bluetooth](code/rc_car_bluetooth/rc_car_bluetooth.ino) and [code/rc_car_flysky](code/rc_car_flysky/rc_car_flysky.ino) (receiver pulses read with interrupts, arcade mixing, failsafe).
+
 ## Custom ARGB PC Controller
 
 ARGB controllers were not available in local shops, so I built one. An Arduino with the ALA (Arduino Lighting Animation) library drives the PC's addressable fan lighting, with real-time brightness and colour control from a terminal over the COM port.
 
 **Tech:** Arduino • C++ • ALA library • Serial/COM
+
+**Code (restored version, untested):** [code/argb_pc_controller](code/argb_pc_controller/argb_pc_controller.ino), commands like `mode rainbow`, `color 0 120 255`, `bright 160` over the COM port.
 
 ## Raspberry Pi Projects
 
@@ -91,6 +103,8 @@ ARGB controllers were not available in local shops, so I built one. An Arduino w
 - **Pico W web server:** a small web server on a Raspberry Pi Pico W that switches room lighting from any browser on the local network.
 
 **Tech:** Raspberry Pi Pico W • Raspberry Pi 4 • Linux • Docker • Django • Flutter • HTTP
+
+**Code (restored version, untested):** [code/pico_w_web_server](code/pico_w_web_server/main.py), MicroPython web page with ON/OFF buttons for the light relay.
 
 ## Aerodynamic Glider
 
