@@ -24,6 +24,8 @@ A competition robot that follows a line at speed using a 5-channel IR sensor arr
 
 **Tech:** Arduino • C++ • 5-channel IR sensor array • motor driver
 
+**Code:** [code/line_follower](code/line_follower/line_follower.ino), PD control with sensor calibration. Restored from memory in 2026 because the original code was lost; not yet tested on hardware.
+
 ## Maze Solver
 
 Navigates a maze on its own using three ultrasonic sensors and PID control to keep its distance from the walls and choose its path in real time.
@@ -41,6 +43,8 @@ A combat robot that hunts its opponent. An ultrasonic sensor on a fast servo swe
 </p>
 
 **Tech:** Arduino Uno/Nano • C++ • ultrasonic sensor • servo
+
+**Code:** [code/sumo_bot](code/sumo_bot/sumo_bot.ino), a non-blocking state machine (search, track, attack, edge escape). The 2022 original was built in mBlock and was too heavy to run from it, so it had to be uploaded from the Arduino IDE; this is a rewrite in plain C++ from 2026, not yet tested on hardware.
 
 ## Smart Irrigation System
 
