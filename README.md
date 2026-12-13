@@ -83,9 +83,8 @@ ARGB controllers were not available in local shops, so I built one. An Arduino w
 
 ## Raspberry Pi Projects
 
-- **[Pi-Server](https://github.com/abdy-007/pi-flutter-django-server):** a containerized Flutter Web frontend and Django REST API, built on a desktop and deployed to a Raspberry Pi (ARM64) with Docker, Nginx and Gunicorn.
+- **[Dorm committee server](https://github.com/abdy-007/pi-flutter-django-server):** a task tracker for my dormitory committee, with a Flutter Web frontend and a Django REST API, cross-built on a desktop and deployed to a Raspberry Pi (ARM64) with Docker, Nginx and Gunicorn.
 - **Pico W web server:** a small web server on a Raspberry Pi Pico W that switches room lighting from any browser on the local network.
-- **Committee website:** a web-based task management system for a campus committee, self-hosted on a Raspberry Pi 4 running Linux.
 
 **Tech:** Raspberry Pi Pico W • Raspberry Pi 4 • Linux • Docker • Django • Flutter • HTTP
 
